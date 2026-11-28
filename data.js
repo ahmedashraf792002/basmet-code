@@ -107,7 +107,7 @@ const SITE = {
             {
               n: "02", kind: "lesson", tag: "الفصل 1 · الدرس 1-2",
               title: "كيف يعمل الذكاء الاصطناعي",
-              duration: null,
+              duration: "12:03",
               videoId: "7ZpGhguorcI", status: "soon",
               deck: "sec2-l2.pptx",
               summary: "يعني إيه ذكاء اصطناعي، والفرق بين AI وML وDL وGenAI، وإيه اللي بيحصل جوه الشبكة العصبية، وخطر الهلوسة في المذاكرة — مع حل تدريبات وأسئلة على الدرس.",

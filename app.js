@@ -49,7 +49,7 @@
       a.rel = "noopener";
       wrap.appendChild(a);
     } else {
-      wrap.appendChild(el("span", "pill soon", "قريبًا على القناة"));
+      wrap.appendChild(el("span", "pill soon", item.videoId ? "قريبًا على القناة" : "قريبًا"));
     }
     if (item.deck) {
       const d = el("a", "pill", ICON_DL + "<span>تحميل العرض</span>");
