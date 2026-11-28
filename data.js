@@ -2,6 +2,7 @@
    status: "live" = published on YouTube, "soon" = not public yet (link hidden). */
 const SITE = {
   channelUrl: "https://www.youtube.com/@ahmedashrafahmed4624",
+  facebookUrl: "https://www.facebook.com/profile.php?id=61596985106686",
   introVideo: "intro.mp4",
   introPoster: "intro-poster.jpg",
   introCaption: "بصمة كود | مين إحنا وإيه هدفنا",
@@ -15,6 +16,7 @@ const SITE = {
         {
           n: "1",
           title: "الوحدة الأولى: ما هي المعلومات؟",
+          quiz: "sec1-u1",
           sub: "من البيانات الخام لحد المعرفة — ووسائط المعلومات",
           lessons: [
             {
@@ -50,6 +52,7 @@ const SITE = {
         {
           n: "2",
           title: "الوحدة الثانية: القوانين والحقوق في مجتمع المعلومات",
+          quiz: "sec1-u2",
           sub: "بياناتك الشخصية وحقوق ملكيتك الفكرية — وحمايتها بالقانون",
           lessons: [
             {
@@ -93,6 +96,7 @@ const SITE = {
         {
           n: "1",
           title: "الفصل الأول: مدخل لتكنولوجيا المعلومات والذكاء الاصطناعي",
+          quiz: "sec2-c1",
           sub: "التحول الاجتماعي، وكيف يعمل الـ AI، وتطبيقاته",
           lessons: [
             {

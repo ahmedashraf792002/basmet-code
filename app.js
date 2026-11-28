@@ -20,6 +20,9 @@
     if (a && SITE.channelUrl) a.href = SITE.channelUrl;
   });
 
+  const fb = document.getElementById("fb-foot");
+  if (fb && SITE.facebookUrl) fb.href = SITE.facebookUrl;
+
   // intro video (self-hosted) replaces the code card when present
   if (SITE.introVideo) {
     const card = document.getElementById("intro-card");
@@ -114,6 +117,12 @@
         <div><div class="unit-title">${esc(unit.title)}</div><div class="unit-sub">${esc(unit.sub || "")}</div></div>
         <div class="unit-meta">${total} ${total > 2 ? "حلقات" : "حلقات"}</div>`;
       u.appendChild(uh);
+      if (unit.quiz && window.startQuiz) {
+        const qb = el("button", "quiz-cta", "★<span>اختبر نفسك</span>");
+        qb.type = "button";
+        qb.addEventListener("click", () => window.startQuiz(unit.quiz));
+        uh.appendChild(qb);
+      }
 
       const grid = el("div", "grid");
       const reg = (item) => {
