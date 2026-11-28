@@ -60,8 +60,7 @@
       });
       if (!hit) return null;
       s *= Math.pow(hit / qs.length, 1.6);                  // cover more of the query
-      if (c.kind === "topic") s *= 1.12;
-      if (c.kind === "summary") s *= 1.05;
+      if (c.kind === "line") s *= 1.06;
       if (phrase.length > 4 && norm(c.text).indexOf(phrase) !== -1) s += 4;   // exact phrase
       s /= Math.sqrt(1 + c.toks.length / 40);                // long chunks don't win by length
       return { c: c, s: s };
@@ -131,6 +130,12 @@
   function answer(q) {
     var res = search(q);
     var top = res[0];
+    // prefer the teacher's own line when it's close to the summary score
+    if (top && top.c.kind !== "line") {
+      for (var r = 0; r < res.length && r < 6; r++) {
+        if (res[r].c.kind === "line" && res[r].s >= top.s * 0.85) { top = res[r]; break; }
+      }
+    }
     if (!top || top.s < 1.15) {
       addBot([
         elx("p", "bot-lead", "مش لاقي الحتة دي في الشرح. جرّب تسأل عن مفهوم أو درس بالتحديد، زي:"),
@@ -162,7 +167,9 @@
     }
 
     var nodes = [elx("p", "bot-lead", "من حلقة «" + esc(L.title) + "»:")];
-    nodes.push(elx("p", "bot-text", esc(top.c.text)));
+    var txt = top.c.text;
+    if (txt.length > 420) txt = txt.slice(0, 416).replace(/\s+\S*$/, "") + "…";
+    nodes.push(elx("p", "bot-text", esc(txt)));
     if (L.topics && L.topics.length > 1) {
       var ul = elx("ul", "bot-list");
       L.topics.slice(0, 4).forEach(function (t) { ul.appendChild(elx("li", null, esc(t))); });
