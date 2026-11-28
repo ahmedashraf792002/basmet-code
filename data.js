@@ -128,7 +128,7 @@ const SITE = {
     {
       title: "كورس LLM بالعربي — الجزء 1",
       desc: "LangChain والـ Prompting والـ Structured Output: من أول سطر كود لحد أول تطبيق شغال بالـ LLM.",
-      duration: "1:13:00",
+      duration: null,
       videoId: "TjPFxu8vb4A", status: "live",
       tag: "كورس"
     },
