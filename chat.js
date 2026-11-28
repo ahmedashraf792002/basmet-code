@@ -269,12 +269,69 @@
     if (!q) return;
     addUser(q);
     input.value = "";
-    setTimeout(function () { answer(q); }, 160);
+    aiAnswer(q);
+  }
+
+  // ---------- real AI (free, no key) with local fallback ----------
+  var AI_URL = "https://text.pollinations.ai/openai";
+  var history = [];
+  var busy = false;
+  function buildContext(q) {
+    var res = search(q).slice(0, 6), out = [], keys = {};
+    res.forEach(function (r) {
+      var L = byKey[r.c.k]; if (!L) return;
+      keys[L.key] = L;
+      var t = r.c.text;
+      if (r.c.kind === "line" && L.lines) {
+        t = L.lines.slice(Math.max(0, r.c.i - 1), r.c.i + 2).map(function (x) { return x.text; }).join(" ");
+      }
+      out.push("[" + L.title + " - " + (L.grade || "") + "] " + t.slice(0, 500));
+    });
+    return { text: out.join("\n"), top: res[0] ? byKey[res[0].c.k] : null, score: res[0] ? res[0].s : 0 };
+  }
+  function aiAnswer(q) {
+    if (busy) return;
+    busy = true;
+    var ctx = buildContext(q);
+    var facts = FACTS.map(function (f) { return f.a; }).join("\n");
+    var sys = "انت مساعد منصة «بصمة كود» التعليمية (قناة يوتيوب بتشرح منهج أولى وتانية ثانوي في المعلومات والاتصالات والبرمجة والذكاء الاصطناعي، وكورسات AI بالعربي). " +
+      "رد بالعامية المصرية البسيطة وباختصار (٢ إلى ٦ جمل)، وبشكل ودود للطلاب. " +
+      "اعتمد أولاً على مقاطع الشرح المرفقة، ولو السؤال خارجها جاوب من معلوماتك العامة بس لو السؤال تعليمي أو عن التقنية، وقول إن ده مش من الشرح. " +
+      "ممنوع تخترع روابط أو معلومات عن القناة غير المكتوبة هنا. لو السؤال عن القناة أو الحسابات استخدم المعلومات دي بس:\n" + facts +
+      "\n\nمقاطع من الشرح:\n" + (ctx.text || "(مفيش مقطع مطابق)");
+    var msgs = [{ role: "system", content: sys }].concat(history.slice(-6), [{ role: "user", content: q }]);
+    var typing = elx("div", "msg bot");
+    typing.appendChild(elx("p", "bot-text", "بفكر…"));
+    body.appendChild(typing); scrollDown();
+    var ctrl = new AbortController();
+    var timer = setTimeout(function () { ctrl.abort(); }, 25000);
+    fetch(AI_URL, {
+      method: "POST", headers: { "Content-Type": "application/json" }, signal: ctrl.signal,
+      body: JSON.stringify({ model: "openai", messages: msgs })
+    }).then(function (r) { if (!r.ok) throw new Error("http " + r.status); return r.json(); })
+      .then(function (j) {
+        var t = j && j.choices && j.choices[0] && j.choices[0].message && j.choices[0].message.content;
+        if (!t || t.length < 2) throw new Error("empty");
+        clearTimeout(timer);
+        history.push({ role: "user", content: q }, { role: "assistant", content: t });
+        typing.remove();
+        var nodes = [];
+        t.split(/\n+/).forEach(function (p) { if (p.trim()) nodes.push(elx("p", "bot-text", esc(p.trim()).replace(/\*\*(.+?)\*\*/g, "<b>$1</b>"))); });
+        nodes.push(elx("p", "bot-src", "إجابة بالذكاء الاصطناعي، راجع الشرح للتأكد"));
+        if (ctx.top && ctx.score >= 2.5) nodes.push(lessonChips(ctx.top));
+        addBot(nodes);
+      })
+      .catch(function () {
+        clearTimeout(timer);
+        typing.remove();
+        answer(q);
+      })
+      .then(function () { busy = false; });
   }
 
   // welcome
   addBot([
-    elx("p", "bot-lead", "أهلاً 👋 أنا مساعد بصمة كود. اسألني عن أي حاجة في الدروس وأنا أرجّع لك الإجابة من الشرح نفسه."),
+    elx("p", "bot-lead", "أهلاً 👋 أنا مساعد بصمة كود. اسألني عن أي حاجة في الدروس وأنا مساعد بالذكاء الاصطناعي وبجاوبك من شرح الحلقات نفسه."),
     suggestionRow(["إيه الفرق بين البيانات والمعلومات؟", "إيه هي أخلاقيات المعلومات؟", "إيه هي البيانات الحساسة؟", "إزاي بيشتغل الذكاء الاصطناعي؟"])
   ]);
 
