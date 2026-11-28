@@ -36,6 +36,7 @@
     }
   }
 
+  window.LESSONS = window.LESSONS || [];
   const main = $("#main");
   let lessonCount = 0;
   let unitCount = 0;
@@ -115,13 +116,27 @@
       u.appendChild(uh);
 
       const grid = el("div", "grid");
+      const reg = (item) => {
+        window.__lessonItems = window.__lessonItems || {};
+        window.__lessonItems[grade.id + "-" + item.n] = item;
+        item._key = grade.id + "-" + item.n;
+        item._grade = grade.kicker;
+        item._unit = unit.title;
+        item.transcript = item.transcript || (window.TRANSCRIPTS || {})[item.title] || "";
+        window.LESSONS.push({
+          key: item._key, title: item.title, grade: grade.kicker, unit: unit.title,
+          kind: item.kind, n: item.n, summary: item.summary, topics: item.topics,
+          transcript: item.transcript, video: item.video || null, status: item.status
+        });
+        grid.appendChild(makeCard(item, grade.kicker));
+      };
       unit.lessons.forEach((l) => {
         lessonCount++;
-        grid.appendChild(makeCard(l, grade.kicker));
+        reg(l);
       });
       if (unit.exam) {
         lessonCount++;
-        grid.appendChild(makeCard(unit.exam, grade.kicker));
+        reg(unit.exam);
       }
       u.appendChild(grid);
       sec.appendChild(u);
@@ -218,6 +233,11 @@
     }
     dlg.showModal();
   }
+  window.openLesson = (key) => {
+    const it = document.querySelectorAll("#main .card");
+    const found = window.__lessonItems && window.__lessonItems[key];
+    if (found) openModal(found);
+  };
   $("#m-close").addEventListener("click", () => dlg.close());
   dlg.addEventListener("click", (e) => { if (e.target === dlg) dlg.close(); });
 

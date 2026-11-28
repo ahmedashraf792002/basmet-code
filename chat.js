@@ -1,0 +1,210 @@
+/* بصمة كود — مساعد الموقع.
+   بيشتغل كله جوه المتصفح: بيدوّر في ملخصات الدروس والترانسكريبت ويرجّع
+   أقرب جزء من الشرح نفسه. مفيش سيرفر، مفيش مفتاح، ومفيش إجابات من بره المحتوى. */
+(function () {
+  if (!window.LESSONS || !window.LESSONS.length) return;
+
+  var STOP = ("من في علي على عن الي إلى الى ايه إيه يعني هو هي هل ما ماذا ليه لماذا ازاي إزاي ازاى كيف امتى متى ده دي دا دة اللي التي الذي و او أو ثم كل بس مع عند بين ممكن قولي قول اشرح اشرحلي احكي حكيللي عايز عاوز اريد أريد ممكن شرح درس حلقات حلقه حلقة").split(" ");
+
+  function norm(s) {
+    return String(s == null ? "" : s).toLowerCase()
+      .replace(/[\u064B-\u0652\u0670\u0640]/g, "")
+      .replace(/[\u0623\u0625\u0622\u0671]/g, "\u0627")
+      .replace(/\u0649/g, "\u064A")
+      .replace(/\u0629/g, "\u0647")
+      .replace(/\u0624/g, "\u0648")
+      .replace(/\u0626/g, "\u064A")
+      .replace(/[^\p{L}\p{N}\s]/gu, " ")
+      .replace(/\s+/g, " ").trim();
+  }
+  function tokens(s) {
+    return norm(s).split(" ").filter(function (t) { return t.length > 1 && STOP.indexOf(t) === -1; });
+  }
+
+  // ---------- index ----------
+  var chunks = [];   // {lessonKey, kind, text, toks}
+  var byKey = {};
+
+  window.LESSONS.forEach(function (L) {
+    byKey[L.key] = L;
+    if (L.summary) chunks.push({ k: L.key, kind: "summary", text: L.summary });
+    (L.topics || []).forEach(function (t) { chunks.push({ k: L.key, kind: "topic", text: t }); });
+    if (L.transcript) {
+      L.lines = L.transcript.split("\n").filter(function (x) { return x.trim(); }).map(function (line) {
+        var m = line.match(/^\s*S\d+\s*\((T|S)\)\s*:?\s*(.+)$/);
+        return { who: m ? m[1] : "", text: m ? m[2].trim() : line.trim() };
+      });
+      L.lines.forEach(function (ln, i) { chunks.push({ k: L.key, kind: "line", i: i, text: ln.text }); });
+    }
+  });
+
+  var df = {};
+  chunks.forEach(function (c) {
+    c.toks = tokens(c.text);
+    var seen = {};
+    c.toks.forEach(function (t) { if (!seen[t]) { seen[t] = 1; df[t] = (df[t] || 0) + 1; } });
+  });
+  var N = chunks.length || 1;
+  function idf(t) { return Math.log(1 + N / (1 + (df[t] || 0))); }
+
+  function search(q) {
+    var qs = tokens(q);
+    if (!qs.length) return [];
+    var phrase = qs.join(" ");
+    var scored = chunks.map(function (c) {
+      var tf = {};
+      c.toks.forEach(function (t) { tf[t] = (tf[t] || 0) + 1; });
+      var s = 0, hit = 0;
+      qs.forEach(function (t) {
+        if (tf[t]) { s += idf(t) * (1 + Math.log(tf[t])); hit++; }
+      });
+      if (!hit) return null;
+      s *= Math.pow(hit / qs.length, 1.6);                  // cover more of the query
+      if (c.kind === "topic") s *= 1.12;
+      if (c.kind === "summary") s *= 1.05;
+      if (phrase.length > 4 && norm(c.text).indexOf(phrase) !== -1) s += 4;   // exact phrase
+      s /= Math.sqrt(1 + c.toks.length / 40);                // long chunks don't win by length
+      return { c: c, s: s };
+    }).filter(Boolean);
+    scored.sort(function (a, b) { return b.s - a.s; });
+    return scored;
+  }
+
+  // ---------- ui ----------
+  var fab = document.getElementById("chat-fab");
+  var panel = document.getElementById("chat-panel");
+  var body = document.getElementById("chat-body");
+  var form = document.getElementById("chat-form");
+  var input = document.getElementById("chat-input");
+  var closeBtn = document.getElementById("chat-close");
+  if (!fab || !panel) return;
+
+  function elx(tag, cls, html) {
+    var n = document.createElement(tag);
+    if (cls) n.className = cls;
+    if (html != null) n.innerHTML = html;
+    return n;
+  }
+  function esc(s) {
+    return String(s == null ? "" : s).replace(/[&<>"]/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c];
+    });
+  }
+
+  function scrollDown() { body.scrollTop = body.scrollHeight; }
+
+  function addUser(text) {
+    var m = elx("div", "msg user");
+    m.appendChild(elx("p", null, esc(text)));
+    body.appendChild(m);
+    scrollDown();
+  }
+
+  function addBot(nodes) {
+    var m = elx("div", "msg bot");
+    nodes.forEach(function (n) { m.appendChild(n); });
+    body.appendChild(m);
+    scrollDown();
+  }
+
+  function lessonChips(L) {
+    var row = elx("div", "msg-actions");
+    var open = elx("button", "mini-btn solid", "افتح الحلقة");
+    open.type = "button";
+    open.addEventListener("click", function () {
+      if (window.openLesson) window.openLesson(L.key);
+      panel.classList.remove("open");
+    });
+    row.appendChild(open);
+    if (L.video) {
+      var w = elx("button", "mini-btn", "اتفرج على الفيديو");
+      w.type = "button";
+      w.addEventListener("click", function () {
+        if (window.openLesson) window.openLesson(L.key);
+        panel.classList.remove("open");
+      });
+      row.appendChild(w);
+    }
+    return row;
+  }
+
+  function answer(q) {
+    var res = search(q);
+    var top = res[0];
+    if (!top || top.s < 1.15) {
+      addBot([
+        elx("p", "bot-lead", "مش لاقي الحتة دي في الشرح. جرّب تسأل عن مفهوم أو درس بالتحديد، زي:"),
+        suggestionRow(["إيه الفرق بين البيانات والمعلومات؟", "إيه هي البيانات الحساسة؟", "يعني إيه هلوسة الـ AI؟", "إيه هي حقوق الملكية الفكرية؟"])
+      ]);
+      return;
+    }
+    var L = byKey[top.c.k];
+    if (!L) return;
+
+    if (top.c.kind === "line" && L.lines) {
+      var i = top.c.i;
+      var from = Math.max(0, i - 1), to = Math.min(L.lines.length - 1, i + 1);
+      var quote = elx("div", "bot-quote");
+      for (var j = from; j <= to; j++) {
+        var ln = L.lines[j];
+        var row = elx("div", "q-line" + (ln.who === "S" ? " s" : ""));
+        row.appendChild(elx("span", "q-who", ln.who === "S" ? "الطالب" : "المعلم"));
+        row.appendChild(elx("p", null, esc(ln.text)));
+        quote.appendChild(row);
+      }
+      addBot([
+        elx("p", "bot-lead", "من شرح حلقة «" + esc(L.title) + "»:"),
+        quote,
+        elx("p", "bot-src", esc(L.grade) + " · " + esc(L.unit || "")),
+        lessonChips(L)
+      ]);
+      return;
+    }
+
+    var nodes = [elx("p", "bot-lead", "من حلقة «" + esc(L.title) + "»:")];
+    nodes.push(elx("p", "bot-text", esc(top.c.text)));
+    if (L.topics && L.topics.length > 1) {
+      var ul = elx("ul", "bot-list");
+      L.topics.slice(0, 4).forEach(function (t) { ul.appendChild(elx("li", null, esc(t))); });
+      nodes.push(ul);
+    }
+    nodes.push(elx("p", "bot-src", esc(L.grade) + " · " + esc(L.unit || "")));
+    nodes.push(lessonChips(L));
+    addBot(nodes);
+  }
+
+  function suggestionRow(list) {
+    var wrap = elx("div", "chat-suggest");
+    list.forEach(function (q) {
+      var b = elx("button", "chip-q", esc(q));
+      b.type = "button";
+      b.addEventListener("click", function () { ask(q); });
+      wrap.appendChild(b);
+    });
+    return wrap;
+  }
+
+  function ask(q) {
+    q = String(q || "").trim();
+    if (!q) return;
+    addUser(q);
+    input.value = "";
+    setTimeout(function () { answer(q); }, 160);
+  }
+
+  // welcome
+  addBot([
+    elx("p", "bot-lead", "أهلاً 👋 أنا مساعد بصمة كود. اسألني عن أي حاجة في الدروس وأنا أرجّع لك الإجابة من الشرح نفسه."),
+    suggestionRow(["إيه الفرق بين البيانات والمعلومات؟", "إيه هي أخلاقيات المعلومات؟", "إيه هي البيانات الحساسة؟", "إزاي بيشتغل الذكاء الاصطناعي؟"])
+  ]);
+
+  fab.addEventListener("click", function () {
+    panel.classList.toggle("open");
+    if (panel.classList.contains("open")) setTimeout(function () { input.focus(); }, 120);
+  });
+  if (closeBtn) closeBtn.addEventListener("click", function () { panel.classList.remove("open"); });
+  form.addEventListener("submit", function (e) { e.preventDefault(); ask(input.value); });
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape" && panel.classList.contains("open")) panel.classList.remove("open");
+  });
+})();
