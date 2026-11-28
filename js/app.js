@@ -39,6 +39,93 @@
     }
   }
 
+
+  const ICON_EYE = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg>';
+  function deckButtons(item, wrap, short) {
+    if (!item.deck) return;
+    if (item.slides) {
+      const v = el("button", "pill", ICON_EYE + "<span>عرض</span>");
+      v.type = "button";
+      v.addEventListener("click", () => openDeck(item));
+      wrap.appendChild(v);
+    }
+    const d = el("a", "pill", ICON_DL + "<span>تنزيل</span>");
+    d.href = item.deck;
+    d.setAttribute("download", item.title + " - بصمة كود.pptx");
+    wrap.appendChild(d);
+  }
+
+  // ---- in-page presentation viewer ----
+  const deckDlg = document.getElementById("deck-modal");
+  let deckState = { item: null, i: 1 };
+  const pad = (n) => String(n).padStart(2, "0");
+  function showSlide() {
+    const it = deckState.item, n = it.slideCount;
+    deckState.i = Math.max(1, Math.min(n, deckState.i));
+    document.getElementById("dk-img").src = it.slides + "/s-" + pad(deckState.i) + ".jpg";
+    document.getElementById("dk-count").textContent = deckState.i + " / " + n;
+    const nx = deckState.i < n ? it.slides + "/s-" + pad(deckState.i + 1) + ".jpg" : null;
+    if (nx) { const pre = new Image(); pre.src = nx; }
+  }
+  function openDeck(item) {
+    deckState = { item: item, i: 1 };
+    document.getElementById("dk-title").textContent = item.title;
+    const dl = document.getElementById("dk-dl");
+    dl.href = item.deck;
+    dl.setAttribute("download", item.title + " - بصمة كود.pptx");
+    showSlide();
+    if (!deckDlg.open) deckDlg.showModal();
+  }
+  if (deckDlg) {
+    document.getElementById("dk-prev").addEventListener("click", () => { deckState.i += 1; showSlide(); });
+    document.getElementById("dk-next").addEventListener("click", () => { deckState.i -= 1; showSlide(); });
+    document.getElementById("dk-close").addEventListener("click", () => deckDlg.close());
+    deckDlg.addEventListener("click", (e) => { if (e.target === deckDlg) deckDlg.close(); });
+    deckDlg.addEventListener("keydown", (e) => {
+      if (e.key === "ArrowLeft") { deckState.i += 1; showSlide(); }
+      if (e.key === "ArrowRight") { deckState.i -= 1; showSlide(); }
+    });
+    let tx = null;
+    const img = document.getElementById("dk-img");
+    img.addEventListener("touchstart", (e) => { tx = e.touches[0].clientX; }, { passive: true });
+    img.addEventListener("touchend", (e) => {
+      if (tx == null) return;
+      const dx = e.changedTouches[0].clientX - tx; tx = null;
+      if (Math.abs(dx) > 40) { deckState.i += dx < 0 ? 1 : -1; showSlide(); }
+    });
+  }
+
+  // ---- folders ----
+  function makeFolder(o) {
+    const f = el("section", "folder reveal " + (o.accent || "acc-teal"));
+    if (o.id) f.id = o.id;
+    const head = el("button", "folder-head");
+    head.type = "button";
+    head.setAttribute("aria-expanded", "false");
+    head.innerHTML = `<span class="folder-ico">${o.icon || ""}</span>
+      <span class="folder-txt"><span class="folder-kicker">${esc(o.kicker || "")}</span>
+      <span class="folder-title">${esc(o.title)}</span>
+      <span class="folder-lede">${esc(o.lede || "")}</span></span>
+      <span class="folder-meta">${esc(o.meta || "")}</span>
+      <span class="folder-chev" aria-hidden="true"></span>`;
+    const body = el("div", "folder-body");
+    body.hidden = true;
+    const toggle = (open) => {
+      const want = open == null ? body.hidden : open;
+      body.hidden = !want;
+      f.classList.toggle("open", want);
+      head.setAttribute("aria-expanded", String(want));
+    };
+    head.addEventListener("click", () => toggle());
+    f.appendChild(head);
+    f.appendChild(body);
+    f.open = () => toggle(true);
+    return { root: f, body: body, open: () => toggle(true), toggle: toggle };
+  }
+  const FOLDER_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7a2 2 0 0 1 2-2h4l2 2.5h8a2 2 0 0 1 2 2V17a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7Z"/></svg>';
+  const AI_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="7" width="14" height="11" rx="3"/><path d="M12 7V4M9 12h.01M15 12h.01M9.5 15.5h5"/></svg>';
+  const folders = {};
+
   window.LESSONS = window.LESSONS || [];
   const main = $("#main");
   let lessonCount = 0;
@@ -55,12 +142,7 @@
     } else {
       wrap.appendChild(el("span", "pill soon", item.videoId ? "قريبًا على القناة" : "قريبًا"));
     }
-    if (item.deck) {
-      const d = el("a", "pill", ICON_DL + "<span>تحميل العرض</span>");
-      d.href = item.deck;
-      d.setAttribute("download", item.title + " - بصمة كود.pptx");
-      wrap.appendChild(d);
-    }
+    deckButtons(item, wrap, true);
     const more = el("button", "pill", ICON_DOC + "<span>الشرح والترانسكريبت</span>");
     more.type = "button";
     more.addEventListener("click", () => openModal(item));
@@ -94,18 +176,12 @@
   let unitNo = 0;
 
   SITE.grades.forEach((grade) => {
-    const sec = el("section", "section");
-    sec.id = grade.id;
     sectionNo += 1;
-
-    const head = el("div", "section-head reveal");
-    head.dataset.ghost = "0" + sectionNo;
-    head.innerHTML = `<div>
-        <span class="kicker">${esc(grade.kicker)}</span>
-        <h2>${esc(grade.title)}</h2>
-        <p class="lede">${esc(grade.lede)}</p>
-      </div>`;
-    sec.appendChild(head);
+    const nLessons = grade.units.reduce((t, u) => t + u.lessons.length + (u.exam ? 1 : 0), 0);
+    const F = makeFolder({ id: grade.id, icon: FOLDER_ICON, kicker: grade.kicker, title: grade.title, lede: grade.lede,
+      meta: grade.units.length + " وحدات · " + nLessons + " حلقات", accent: ACCENTS[(sectionNo - 1) % 3] });
+    folders[grade.id] = F;
+    const sec = F.body;
 
     grade.units.forEach((unit, ui) => {
       unitCount++;
@@ -117,6 +193,8 @@
         <div><div class="unit-title">${esc(unit.title)}</div><div class="unit-sub">${esc(unit.sub || "")}</div></div>
         <div class="unit-meta">${total} ${total > 2 ? "حلقات" : "حلقات"}</div>`;
       u.appendChild(uh);
+      uh.classList.add("unit-toggle");
+      uh.setAttribute("role", "button"); uh.tabIndex = 0;
       if (unit.quiz && window.startQuiz) {
         const qb = el("button", "quiz-cta", "★<span>اختبر نفسك</span>");
         qb.type = "button";
@@ -147,40 +225,69 @@
         lessonCount++;
         reg(unit.exam);
       }
+      grid.hidden = true;
       u.appendChild(grid);
+      const tgl = () => { grid.hidden = !grid.hidden; u.classList.toggle("open", !grid.hidden); };
+      uh.addEventListener("click", (e) => { if (e.target.closest(".quiz-cta")) return; tgl(); });
+      uh.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); tgl(); } });
+      u.openUnit = () => { grid.hidden = false; u.classList.add("open"); };
+      (F.units = F.units || []).push(u);
       sec.appendChild(u);
     });
-    main.appendChild(sec);
+    main.appendChild(F.root);
   });
 
-  // courses
-  const cSec = el("section", "section");
-  cSec.id = "courses";
-  const cHead = el("div", "section-head reveal");
-  cHead.dataset.ghost = "0" + (sectionNo + 1);
-  cHead.innerHTML = `<div>
-      <span class="kicker">الكورسات</span>
-      <h2>كورسات عملية بالعربي</h2>
-      <p class="lede">كورسات الذكاء الاصطناعي والفريلانس: كل كورس بفصوله، والعملي جنب النظري.</p>
-    </div><span class="count-chip">${SITE.courses.length} كورسات</span>`;
-  cSec.appendChild(cHead);
-  const cWrap = el("div", "grid");
-  cWrap.style.gridTemplateColumns = "1fr";
-  SITE.courses.forEach((c) => {
-    const card = el("div", "course-card reveal");
+
+  // offers
+  const ART = {"lessons": "<svg viewBox=\"0 0 220 150\" class=\"art\"><rect x=\"30\" y=\"22\" width=\"160\" height=\"100\" rx=\"12\" class=\"a-fill\"/><rect x=\"42\" y=\"34\" width=\"136\" height=\"64\" rx=\"6\" class=\"a-line\"/><circle cx=\"110\" cy=\"66\" r=\"16\" class=\"a-pulse\"/><path d=\"M105 58v16l14-8z\" fill=\"#0b1220\"/><rect x=\"42\" y=\"106\" width=\"90\" height=\"6\" rx=\"3\" class=\"a-bar\"/></svg>", "ai": "<svg viewBox=\"0 0 220 150\" class=\"art\"><g class=\"a-line\"><path d=\"M40 110 90 50l40 40 50-60\" fill=\"none\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></g><circle cx=\"40\" cy=\"110\" r=\"8\" class=\"a-pulse\"/><circle cx=\"90\" cy=\"50\" r=\"8\" class=\"a-pulse d1\"/><circle cx=\"130\" cy=\"90\" r=\"8\" class=\"a-pulse d2\"/><circle cx=\"180\" cy=\"30\" r=\"8\" class=\"a-pulse d3\"/></svg>", "freelance": "<svg viewBox=\"0 0 220 150\" class=\"art\"><rect x=\"38\" y=\"30\" width=\"144\" height=\"84\" rx=\"10\" class=\"a-fill\"/><path d=\"M80 62 60 72l20 10M140 62l20 10-20 10M118 56l-16 32\" class=\"a-line\" fill=\"none\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"70\" y=\"118\" width=\"80\" height=\"8\" rx=\"4\" class=\"a-bar\"/></svg>", "chat": "<svg viewBox=\"0 0 220 150\" class=\"art\"><rect x=\"34\" y=\"26\" width=\"110\" height=\"52\" rx=\"14\" class=\"a-fill\"/><rect x=\"82\" y=\"64\" width=\"104\" height=\"52\" rx=\"14\" class=\"a-line2\"/><circle cx=\"64\" cy=\"52\" r=\"5\" class=\"a-dot\"/><circle cx=\"84\" cy=\"52\" r=\"5\" class=\"a-dot d1\"/><circle cx=\"104\" cy=\"52\" r=\"5\" class=\"a-dot d2\"/><path d=\"M110 90h60M110 102h40\" class=\"a-line\" stroke-width=\"4\" stroke-linecap=\"round\"/></svg>"};
+  const og = document.getElementById("offers-grid");
+  if (og && SITE.offers) {
+    SITE.offers.forEach((o, i) => {
+      const c = el("article", "offer-card reveal acc-" + ["teal", "violet", "amber", "rose"][i % 4]);
+      c.innerHTML = `<div class="offer-art">${ART[o.art] || ""}</div>
+        <div class="offer-body"><h3>${esc(o.title)}</h3><p>${esc(o.desc)}</p>
+        <a class="btn btn-primary offer-cta" href="${esc(o.link)}">${esc(o.cta)}</a></div>`;
+      if (o.chat) c.querySelector(".offer-cta").addEventListener("click", (e) => { e.preventDefault(); const f = document.getElementById("chat-fab"); if (f) f.click(); });
+      og.appendChild(c);
+    });
+  }
+
+  // courses: one folder group, each course its own folder
+  const cGroup = makeFolder({ id: "courses", icon: AI_ICON, kicker: "كورسات الذكاء الاصطناعي",
+    title: "كورسات عملية بالعربي",
+    lede: "كل كورس في مجلد لوحده: افتحه وشوف تفاصيله وفيديوهاته.",
+    meta: SITE.courses.length + " كورسات", accent: "acc-amber" });
+  folders.courses = cGroup;
+  SITE.courses.forEach((c, ci) => {
+    const cf = makeFolder({ id: "course-" + (ci + 1), icon: AI_ICON, kicker: c.tag || "كورس", title: c.title,
+      lede: "", meta: c.status === "live" ? "متاح الآن" : "قريبًا", accent: ACCENTS[ci % 4] });
+    cf.root.classList.add("sub");
+    const card = el("div", "course-card");
     card.innerHTML = `
-      <div class="course-ico"><svg viewBox="0 0 24 24" fill="none" stroke="#2DD4BF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5V5.5Z"/><path d="M4 20.5A2.5 2.5 0 0 1 6.5 18H20"/></svg></div>
       <div><h3>${esc(c.title)}</h3><p>${esc(c.desc)}</p></div>
       <div class="course-side">
         <span class="count-chip">${esc(c.tag)}${c.duration ? " · " + esc(c.duration) : ""}</span>
         ${c.status === "live" && c.videoId
-          ? `<a class="pill solid" href="${ytUrl(c.videoId)}" target="_blank" rel="noopener">${ICON_PLAY}<span>اتفرج</span></a>`
+          ? `<a class="pill solid" href="${ytUrl(c.videoId)}" target="_blank" rel="noopener">${ICON_PLAY}<span>اتفرج على يوتيوب</span></a>`
           : `<span class="pill soon">قريبًا</span>`}
       </div>`;
-    cWrap.appendChild(card);
+    cf.body.appendChild(card);
+    cGroup.body.appendChild(cf.root);
   });
-  cSec.appendChild(cWrap);
-  main.appendChild(cSec);
+  main.appendChild(cGroup.root);
+
+  // open the right folder for #hash links
+  function openHash() {
+    const id = (location.hash || "").slice(1);
+    const F = folders[id];
+    if (!F) return;
+    F.open();
+    if (F.units && F.units[0]) F.units[0].openUnit();
+    setTimeout(() => F.root.scrollIntoView({ behavior: "smooth", block: "start" }), 60);
+  }
+  window.addEventListener("hashchange", openHash);
+  document.querySelectorAll('a[href^="#"]').forEach((a) => a.addEventListener("click", () => setTimeout(openHash, 0)));
+  setTimeout(openHash, 0);
 
   // stats
   $("#stat-lessons").textContent = String(lessonCount);
@@ -235,11 +342,7 @@
       a.href = ytUrl(item.videoId); a.target = "_blank"; a.rel = "noopener";
       foot.appendChild(a);
     }
-    if (item.deck) {
-      const d = el("a", "pill", ICON_DL + "<span>تحميل العرض التقديمي</span>");
-      d.href = item.deck; d.setAttribute("download", item.title + " - بصمة كود.pptx");
-      foot.appendChild(d);
-    }
+    deckButtons(item, foot, false);
     dlg.showModal();
   }
   window.openLesson = (key) => {

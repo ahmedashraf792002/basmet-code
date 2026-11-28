@@ -16,10 +16,10 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://ahmedashraf792002.github.io/basmet-code/og.png">
 <meta name="theme-color" content="#05080F">
-<link rel="icon" href="logo.svg" type="image/svg+xml">
+<link rel="icon" href="assets/logo.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="style.css?v=10">
+<link rel="stylesheet" href="css/style.css?v=12">
 <script>document.documentElement.classList.add("js");</script>
 </head>
 <body>
@@ -27,10 +27,11 @@
 <header class="site-header" id="top">
   <div class="wrap header-in">
     <a class="brand" href="#top" aria-label="بصمة كود — الرئيسية">
-      <img class="logo" src="logo.svg" alt="">
+      <img class="logo" src="assets/logo.svg" alt="">
       <span>بصمة كود<small>من الفكرة للتطبيق</small></span>
     </a>
     <nav class="nav" aria-label="التنقل">
+      <a href="#offers">العروض</a>
       <a href="#sec1">أولى ثانوي</a>
       <a href="#sec2">تانية ثانوي</a>
       <a href="#courses">الكورسات</a>
@@ -75,8 +76,8 @@
 
     <div class="hero-media">
       <figure class="video-card" id="intro-card" hidden>
-        <video id="intro-video" controls playsinline preload="metadata" poster="intro-poster.jpg">
-          <source src="intro.mp4" type="video/mp4">
+        <video id="intro-video" controls playsinline preload="metadata" poster="videos/intro-poster.jpg">
+          <source src="videos/intro.mp4" type="video/mp4">
         </video>
         <button class="play-badge" id="intro-play" type="button" aria-label="شغّل الفيديو">
           <span><svg viewBox="0 0 24 24" width="26" height="26" fill="currentColor"><path d="M8 5.5v13l11-6.5-11-6.5Z"/></svg></span>
@@ -125,6 +126,15 @@
   </div>
 </section>
 
+<section class="wrap offers" id="offers" aria-label="العروض والخدمات">
+  <div class="offers-head reveal">
+    <span class="kicker">العروض والخدمات</span>
+    <h2>اللي نقدر نقدمهولك</h2>
+    <p class="lede">مش بس دروس. ده اللي بنشتغل عليه في بصمة كود.</p>
+  </div>
+  <div class="offers-grid" id="offers-grid"></div>
+</section>
+
 <main class="wrap" id="main"></main>
 
 <section class="section" id="about">
@@ -144,7 +154,7 @@
           <li><svg viewBox="0 0 24 24" fill="none" stroke="#F5B94A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg> كورسات AI عملية بالعربي</li>
         </ul>
       </div>
-      <div class="about-art"><img class="big-fp" src="logo.svg" alt=""></div>
+      <div class="about-art"><img class="big-fp" src="assets/logo.svg" alt=""></div>
     </div>
   </div>
 </section>
@@ -167,7 +177,6 @@
 
 <footer class="site-footer">
   <div class="wrap footer-in">
-    <p class="foot-note">الشرح على المنصة ملخصات دراسية للتعلم وليس نصيحة قانونية. المحتوى تعليمي مستقل، والامتحانات هنا تدريبية وليست رسمية.</p>
     <p>© <span id="year"></span> بصمة كود — كل الحقوق محفوظة.</p>
     <div class="footer-links">
       <a id="yt-foot" href="#" target="_blank" rel="noopener">يوتيوب</a>
@@ -211,11 +220,27 @@
   </div>
 </dialog>
 
-<script src="data.js?v=10"></script>
-<script src="transcripts.js?v=10"></script>
-<script src="quizzes.js?v=10"></script>
-<script src="quizzes-exam.js?v=10"></script>
-<script src="app.js?v=10"></script>
+<script src="js/data.js?v=12"></script>
+<script src="js/transcripts.js?v=12"></script>
+<script src="js/quizzes.js?v=12"></script>
+<script src="js/quizzes-exam.js?v=12"></script>
+<script src="js/app.js?v=12"></script>
+<dialog id="deck-modal">
+  <div class="deck-shell">
+    <div class="deck-top">
+      <h3 id="dk-title"></h3>
+      <a class="pill" id="dk-dl" href="#" download><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7.5 11.5 12 16l4.5-4.5M5 19h14"/></svg><span>تنزيل</span></a>
+      <button class="modal-close" id="dk-close" type="button" aria-label="إغلاق">✕</button>
+    </div>
+    <div class="deck-stage"><img id="dk-img" alt="شريحة العرض" draggable="false"></div>
+    <div class="deck-nav">
+      <button class="pill" id="dk-next" type="button">→ السابق</button>
+      <span id="dk-count">1 / 1</span>
+      <button class="pill solid" id="dk-prev" type="button">التالي ←</button>
+    </div>
+  </div>
+</dialog>
+
 <dialog id="quiz-modal">
   <div class="quiz-card">
     <div class="quiz-head">
@@ -250,7 +275,7 @@
   </form>
 </div>
 
-<script src="quiz.js?v=10"></script>
-<script src="chat.js?v=10"></script>
+<script src="js/quiz.js?v=12"></script>
+<script src="js/chat.js?v=12"></script>
 </body>
 </html>
