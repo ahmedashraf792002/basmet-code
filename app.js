@@ -20,6 +20,22 @@
     if (a && SITE.channelUrl) a.href = SITE.channelUrl;
   });
 
+  // intro video (self-hosted) replaces the code card when present
+  if (SITE.introVideo) {
+    const card = document.getElementById("intro-card");
+    const code = document.getElementById("hero-code");
+    if (card) card.hidden = false;
+    if (code) code.style.display = "none";
+    const v = document.getElementById("intro-video");
+    if (v) v.poster = SITE.introPoster || "";
+    const pb = document.getElementById("intro-play");
+    if (v && pb) {
+      pb.addEventListener("click", () => { v.play(); pb.classList.add("hidden"); });
+      v.addEventListener("play", () => pb.classList.add("hidden"));
+      v.addEventListener("ended", () => pb.classList.remove("hidden"));
+    }
+  }
+
   const main = $("#main");
   let lessonCount = 0;
   let unitCount = 0;
@@ -69,11 +85,17 @@
     return card;
   }
 
+  const ACCENTS = ["acc-teal", "acc-violet", "acc-rose", "acc-amber"];
+  let sectionNo = 0;
+  let unitNo = 0;
+
   SITE.grades.forEach((grade) => {
     const sec = el("section", "section");
     sec.id = grade.id;
+    sectionNo += 1;
 
     const head = el("div", "section-head reveal");
+    head.dataset.ghost = "0" + sectionNo;
     head.innerHTML = `<div>
         <span class="kicker">${esc(grade.kicker)}</span>
         <h2>${esc(grade.title)}</h2>
@@ -81,9 +103,10 @@
       </div>`;
     sec.appendChild(head);
 
-    grade.units.forEach((unit) => {
+    grade.units.forEach((unit, ui) => {
       unitCount++;
-      const u = el("div", "unit reveal");
+      unitNo += 1;
+      const u = el("div", "unit reveal " + ACCENTS[(unitNo - 1) % 3]);
       const uh = el("div", "unit-head");
       const total = unit.lessons.length + (unit.exam ? 1 : 0);
       uh.innerHTML = `<div class="unit-badge">${esc(unit.n)}</div>
@@ -110,6 +133,7 @@
   const cSec = el("section", "section");
   cSec.id = "courses";
   const cHead = el("div", "section-head reveal");
+  cHead.dataset.ghost = "0" + (sectionNo + 1);
   cHead.innerHTML = `<div>
       <span class="kicker">الكورسات</span>
       <h2>كورسات عملية بالعربي</h2>
@@ -151,9 +175,21 @@
     (item.topics || []).forEach((t) => ul.appendChild(el("li", null, esc(t))));
     $("#m-topics-block").hidden = !(item.topics && item.topics.length);
     const tr = $("#m-transcript");
-    const hasTr = item.transcript && item.transcript.trim();
-    $("#m-transcript-block").hidden = !hasTr;
-    if (hasTr) tr.textContent = item.transcript;
+    const trText = item.transcript || (window.TRANSCRIPTS || {})[item.title] || "";
+    $("#m-transcript-block").hidden = !trText.trim();
+    tr.innerHTML = "";
+    if (trText.trim()) {
+      trText.split("\n").forEach((line) => {
+        const m = line.match(/^\s*S\d+\s*\((T|S)\)\s*:?\s*(.+)$/);
+        if (!m) {
+          if (line.trim()) tr.appendChild(el("p", "tr-line", esc(line.trim())));
+          return;
+        }
+        const row = el("div", "tr-line " + (m[1] === "T" ? "t" : "s"));
+        row.innerHTML = `<span class="tr-who">${m[1] === "T" ? "المعلم" : "الطالب"}</span><p>${esc(m[2])}</p>`;
+        tr.appendChild(row);
+      });
+    }
     const foot = $("#m-foot");
     foot.innerHTML = "";
     if (item.status === "live" && item.videoId) {

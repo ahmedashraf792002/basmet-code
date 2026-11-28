@@ -2,6 +2,9 @@
    status: "live" = published on YouTube, "soon" = not public yet (link hidden). */
 const SITE = {
   channelUrl: "https://www.youtube.com/@ahmedashrafahmed4624",
+  introVideo: "intro.mp4",
+  introPoster: "intro-poster.jpg",
+  introCaption: "بصمة كود | مين إحنا وإيه هدفنا",
   grades: [
     {
       id: "sec1",
@@ -36,7 +39,7 @@ const SITE = {
           exam: {
             n: "★", kind: "exam", tag: "امتحان الوحدة الأولى",
             title: "أسئلة وامتحان الوحدة الأولى",
-            duration: "14:13",
+            duration: "14:14",
             videoId: "0CZ4dOiV4hs", status: "soon",
             deck: null,
             summary: "22 سؤالًا على الوحدة الأولى بإجاباتها وأسبابها — مراجعة سريعة قبل الامتحان، وبتشرح ليه الإجابة صح وليه الباقي غلط.",
@@ -71,7 +74,7 @@ const SITE = {
           exam: {
             n: "★", kind: "exam", tag: "امتحان الوحدة الثانية",
             title: "أسئلة وامتحان الوحدة الثانية",
-            duration: "17:35",
+            duration: "17:36",
             videoId: "gAMjaKsPR8c", status: "soon",
             deck: null,
             summary: "22 سؤالًا على الوحدة الثانية بإجاباتها وأسبابها، تغطي البيانات الشخصية وحقوق الملكية الفكرية.",
