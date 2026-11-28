@@ -15,7 +15,7 @@
   const ICON_CLOCK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>';
 
   // channel links
-  ["yt-top", "yt-hero", "yt-foot"].forEach((id) => {
+  ["yt-top", "yt-hero", "yt-foot", "yt-cta"].forEach((id) => {
     const a = document.getElementById(id);
     if (a && SITE.channelUrl) a.href = SITE.channelUrl;
   });
@@ -174,6 +174,19 @@
     ul.innerHTML = "";
     (item.topics || []).forEach((t) => ul.appendChild(el("li", null, esc(t))));
     $("#m-topics-block").hidden = !(item.topics && item.topics.length);
+    const vBlock = $("#m-video-block");
+    const vEl = $("#m-video");
+    if (item.video) {
+      vBlock.hidden = false;
+      if (vEl.getAttribute("src") !== item.video) {
+        vEl.setAttribute("src", item.video);
+        vEl.setAttribute("poster", item.poster || "");
+        vEl.load();
+      }
+    } else {
+      vBlock.hidden = true;
+      if (vEl.hasAttribute("src")) { vEl.pause(); vEl.removeAttribute("src"); vEl.load(); }
+    }
     const tr = $("#m-transcript");
     const trText = item.transcript || (window.TRANSCRIPTS || {})[item.title] || "";
     $("#m-transcript-block").hidden = !trText.trim();
