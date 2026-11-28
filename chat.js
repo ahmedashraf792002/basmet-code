@@ -17,8 +17,26 @@
       .replace(/[^\p{L}\p{N}\s]/gu, " ")
       .replace(/\s+/g, " ").trim();
   }
+  var PRE = ["وال", "بال", "كال", "فال", "ال", "لل", "ب", "ي", "ت", "ن", "م", "و", "ف", "ك", "ل"];
+  var SUF = ["يات", "ات", "ون", "ين", "ها", "هم", "ه", "ي"];
+  function stem(t) {
+    var changed = true, guard = 0;
+    while (changed && guard++ < 4) {
+      changed = false;
+      for (var i = 0; i < PRE.length; i++) {
+        if (t.indexOf(PRE[i]) === 0 && t.length - PRE[i].length >= 3) { t = t.slice(PRE[i].length); changed = true; break; }
+      }
+    }
+    for (var j = 0; j < SUF.length; j++) {
+      if (t.length - SUF[j].length >= 3 && t.slice(-SUF[j].length) === SUF[j]) { t = t.slice(0, -SUF[j].length); break; }
+    }
+    return t;
+  }
   function tokens(s) {
-    return norm(s).split(" ").filter(function (t) { return t.length > 1 && STOP.indexOf(t) === -1; });
+    return norm(s).split(" ")
+      .filter(function (t) { return t.length > 1 && STOP.indexOf(t) === -1; })
+      .map(stem)
+      .filter(function (t) { return t.length > 1; });
   }
 
   // ---------- index ----------
@@ -28,7 +46,6 @@
   window.LESSONS.forEach(function (L) {
     byKey[L.key] = L;
     if (L.summary) chunks.push({ k: L.key, kind: "summary", text: L.summary });
-    (L.topics || []).forEach(function (t) { chunks.push({ k: L.key, kind: "topic", text: t }); });
     if (L.transcript) {
       L.lines = L.transcript.split("\n").filter(function (x) { return x.trim(); }).map(function (line) {
         var m = line.match(/^\s*S\d+\s*\((T|S)\)\s*:?\s*(.+)$/);
@@ -61,6 +78,7 @@
       if (!hit) return null;
       s *= Math.pow(hit / qs.length, 1.6);                  // cover more of the query
       if (c.kind === "line") s *= 1.06;
+      if (c.toks.length < 5) s *= 0.72;
       if (phrase.length > 4 && norm(c.text).indexOf(phrase) !== -1) s += 4;   // exact phrase
       s /= Math.sqrt(1 + c.toks.length / 40);                // long chunks don't win by length
       return { c: c, s: s };
