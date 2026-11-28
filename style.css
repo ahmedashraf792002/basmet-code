@@ -338,7 +338,7 @@ dialog#lesson-modal::backdrop{background:rgba(2,4,10,.8);backdrop-filter:blur(7p
   display:grid;place-items:center;transition:background .18s,color .18s;flex:0 0 auto;
 }
 .modal-close:hover{background:rgba(148,163,184,.16);color:#fff}
-.modal-body{padding:22px 24px;overflow-y:auto;display:grid;gap:20px;scrollbar-width:thin;scrollbar-color:rgba(148,163,184,.28) transparent}
+.modal-body{padding:22px 24px;overflow-y:auto;display:grid;gap:20px}
 .modal-body::-webkit-scrollbar{width:9px}
 .modal-body::-webkit-scrollbar-track{background:transparent}
 .modal-body::-webkit-scrollbar-thumb{background:rgba(148,163,184,.26);border-radius:99px}
