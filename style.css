@@ -338,7 +338,11 @@ dialog#lesson-modal::backdrop{background:rgba(2,4,10,.8);backdrop-filter:blur(7p
   display:grid;place-items:center;transition:background .18s,color .18s;flex:0 0 auto;
 }
 .modal-close:hover{background:rgba(148,163,184,.16);color:#fff}
-.modal-body{padding:22px 24px;overflow-y:auto;display:grid;gap:20px}
+.modal-body{padding:22px 24px;overflow-y:auto;display:grid;gap:20px;scrollbar-width:thin;scrollbar-color:rgba(148,163,184,.28) transparent}
+.modal-body::-webkit-scrollbar{width:9px}
+.modal-body::-webkit-scrollbar-track{background:transparent}
+.modal-body::-webkit-scrollbar-thumb{background:rgba(148,163,184,.26);border-radius:99px}
+.modal-body::-webkit-scrollbar-button{display:none;width:0;height:0}
 .modal-block h4{font-size:12.5px;letter-spacing:.6px;color:var(--teal);font-weight:700;margin-bottom:9px}
 .modal-block p{font-size:14.5px;color:#C4D0E6;line-height:1.95}
 .modal-block ul{margin:0;padding-inline-start:18px;display:grid;gap:7px;font-size:14px;color:#C4D0E6}
@@ -348,6 +352,7 @@ dialog#lesson-modal::backdrop{background:rgba(2,4,10,.8);backdrop-filter:blur(7p
 }
 .transcript::-webkit-scrollbar{width:7px}
 .transcript::-webkit-scrollbar-thumb{background:rgba(148,163,184,.22);border-radius:99px}
+.transcript::-webkit-scrollbar-button{display:none;width:0;height:0}
 .tr-line{display:flex;gap:10px;align-items:flex-start;margin:0}
 .tr-line p{margin:0;font-size:13.5px;line-height:1.9;color:#C4D0E6}
 .tr-who{

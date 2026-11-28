@@ -189,6 +189,7 @@
         row.innerHTML = `<span class="tr-who">${m[1] === "T" ? "المعلم" : "الطالب"}</span><p>${esc(m[2])}</p>`;
         tr.appendChild(row);
       });
+      tr.scrollTop = 0;
     }
     const foot = $("#m-foot");
     foot.innerHTML = "";
