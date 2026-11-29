@@ -9,6 +9,7 @@ const SITE = {
   grades: [
     {
       id: "sec1",
+      playlistUrl: "https://www.youtube.com/playlist?list=PLQ8IZC4q5GHw",
       kicker: "الصف الأول الثانوي",
       title: "تكنولوجيا المعلومات والاتصالات",
       lede: "المنهج كامل: الوحدة الأولى (ما هي المعلومات؟) والوحدة الثانية (القوانين والحقوق في مجتمع المعلومات)، كل درس بشرحه وحل التدريبات، وبعد كل وحدة امتحان شامل بإجاباته.",
@@ -23,7 +24,7 @@ const SITE = {
               n: "01", kind: "lesson", tag: "الوحدة 1 · الدرس 1",
               title: "المعلومات والوسائط",
               duration: "8:59",
-              videoId: "0CC7s6J7lbA", status: "soon", video: "videos/awla-u1l1.mp4", poster: "videos/awla-u1l1.jpg",
+              videoId: "oS_AFAbFjMI", status: "live", video: "videos/awla-u1l1.mp4", poster: "videos/awla-u1l1.jpg",
               deck: "decks/sec1-l1.pptx", slides: "slides/sec1-l1", slideCount: 39,
               summary: "أول حلقة في المنهج، وبنبدأ من الأساس: إيه الفرق بين البيانات والمعلومات والمعرفة، وخصائص المعلومات الثلاثة، والمعلومات الأولية والثانوية، وأنواع الوسائط الثلاثة — وبعدها بنحل تدريبات الدرس خطوة بخطوة.",
               topics: ["الفرق بين البيانات والمعلومات والمعرفة","خصائص المعلومات الثلاثة","المعلومات الأولية والثانوية","أنواع الوسائط الثلاثة","حل تدريبات الدرس"]
@@ -32,7 +33,7 @@ const SITE = {
               n: "02", kind: "lesson", tag: "الوحدة 1 · الدرس 2",
               title: "أخلاقيات المعلومات",
               duration: "8:06",
-              videoId: "qsVckkwq9X0", status: "soon", video: "videos/awla-u1l2.mp4", poster: "videos/awla-u1l2.jpg",
+              videoId: "qsVckkwq9X0", status: "live", video: "videos/awla-u1l2.mp4", poster: "videos/awla-u1l2.jpg",
               deck: "decks/sec1-l2.pptx", slides: "slides/sec1-l2", slideCount: 35,
               summary: "إيه الفرق بين الأخلاق والقانون لما تتعامل مع معلومات؟ وبنشر إيه على الإنترنت وإزاي؟ والحلقة بتركز على العلامة الجغرافية وخطرها، والمعلومات المضللة والشائعات، ومشاكل الموبايل ووسائل التواصل — مع حل تدريبات الدرس.",
               topics: ["أخلاقيات المعلومات والفرق بينها وبين القانون","قواعد النشر على الإنترنت","العلامة الجغرافية وخطرها","المعلومات المضللة والشائعات","مشاكل الموبايل ووسائل التواصل"]
@@ -42,7 +43,7 @@ const SITE = {
             n: "★", kind: "exam", tag: "امتحان الوحدة الأولى",
             title: "أسئلة وامتحان الوحدة الأولى",
             duration: "14:14",
-            videoId: "0CZ4dOiV4hs", status: "soon", video: "videos/awla-u1-exam.mp4", poster: "videos/awla-u1-exam.jpg",
+            videoId: "0CZ4dOiV4hs", status: "live", video: "videos/awla-u1-exam.mp4", poster: "videos/awla-u1-exam.jpg",
             deck: null,
             summary: "22 سؤالًا على الوحدة الأولى بإجاباتها وأسبابها — مراجعة سريعة قبل الامتحان، وبتشرح ليه الإجابة صح وليه الباقي غلط.",
             topics: ["22 سؤالًا بإجاباتها","شرح سبب الإجابة الصحيحة","مراجعة الوحدة الأولى كاملة"],
@@ -59,7 +60,7 @@ const SITE = {
               n: "03", kind: "lesson", tag: "الوحدة 2 · الدرس 1",
               title: "البيانات الشخصية",
               duration: "14:18",
-              videoId: "OTYoVaIa0fw", status: "soon", video: "videos/awla-u2l1.mp4", poster: "videos/awla-u2l1.jpg",
+              videoId: "OTYoVaIa0fw", status: "live", video: "videos/awla-u2l1.mp4", poster: "videos/awla-u2l1.jpg",
               deck: "decks/sec1-l3.pptx", slides: "slides/sec1-l3", slideCount: 42,
               summary: "يعني إيه بيانات شخصية، والفرق بين البيانات الأساسية وأرقام الهوية والبيانات الحساسة، وقانون حماية البيانات والاستثناءات الخمسة، والخصوصية وحقوق الصورة وحقوق الدعاية، وحماية البيانات جوه الشركات.",
               topics: ["تعريف البيانات الشخصية","الأساسية وأرقام الهوية والحساسة","قانون حماية البيانات والاستثناءات الخمسة","الخصوصية وحقوق الصورة","حماية البيانات في الشركات"]
@@ -68,17 +69,25 @@ const SITE = {
               n: "04", kind: "lesson", tag: "الوحدة 2 · الدرس 2",
               title: "حقوق الملكية الفكرية",
               duration: "12:51",
-              videoId: "M8_KgjozHuw", status: "soon", video: "videos/awla-u2l2.mp4", poster: "videos/awla-u2l2.jpg",
+              videoId: "M8_KgjozHuw", status: "live", video: "videos/awla-u2l2.mp4", poster: "videos/awla-u2l2.jpg",
               deck: "decks/sec1-l4.pptx", slides: "slides/sec1-l4", slideCount: 36,
               summary: "حقوق الملكية الفكرية من أولها: حقوق الملكية الصناعية وأنواعها الأربعة ومدة كل نوع، وحقوق المؤلف (المعنوية والملكية والمجاورة)، ومبدأ الشكلية ومبدأ عدم التسجيل، وإيه اللي يعتبر انتهاك لحقوق النشر.",
               topics: ["تعريف حقوق الملكية الفكرية","الملكية الصناعية: 4 أنواع ومددها","حقوق المؤلف: معنوية وملكية ومجاورة","مبدأ الشكلية وعدم التسجيل","انتهاك حقوق النشر"]
+            },
+            {
+              n: "05", kind: "lesson", tag: "الوحدة 2 · الدرس 3",
+              title: "استخدام المعلومات والكشف عنها",
+              videoId: "WzNuwZdCKII", status: "live",
+              deck: null,
+              summary: "الدرس الثالث من الوحدة الثانية: استخدام المعلومات والكشف عنها.",
+              topics: []
             }
           ],
           exam: {
             n: "★", kind: "exam", tag: "امتحان الوحدة الثانية",
             title: "أسئلة وامتحان الوحدة الثانية",
             duration: "17:36",
-            videoId: "gAMjaKsPR8c", status: "soon", video: "videos/awla-u2-exam.mp4", poster: "videos/awla-u2-exam.jpg",
+            videoId: "gAMjaKsPR8c", status: "live", video: "videos/awla-u2-exam.mp4", poster: "videos/awla-u2-exam.jpg",
             deck: null,
             summary: "22 سؤالًا على الوحدة الثانية بإجاباتها وأسبابها، تغطي البيانات الشخصية وحقوق الملكية الفكرية.",
             topics: ["22 سؤالًا بإجاباتها","شرح سبب الإجابة الصحيحة","مراجعة الوحدة الثانية كاملة"],

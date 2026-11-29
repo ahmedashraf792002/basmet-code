@@ -182,6 +182,14 @@
       meta: grade.units.length + " وحدات · " + nLessons + " حلقات", accent: ACCENTS[(sectionNo - 1) % 3] });
     folders[grade.id] = F;
     const sec = F.body;
+    if (grade.playlistUrl) {
+      const pl = el("div", "card-actions");
+      pl.style.margin = "0 0 14px";
+      const pa = el("a", "pill solid", ICON_PLAY + "<span>قائمة التشغيل كاملة على يوتيوب</span>");
+      pa.href = grade.playlistUrl; pa.target = "_blank"; pa.rel = "noopener";
+      pl.appendChild(pa);
+      sec.appendChild(pl);
+    }
 
     grade.units.forEach((unit, ui) => {
       unitCount++;
