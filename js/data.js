@@ -171,6 +171,53 @@ const SITE = {
           ]
         }
       ]
+    },
+    {
+      id: "ai-courses",
+      kicker: "كورسات الذكاء الاصطناعي",
+      title: "شرح الكتب والكورسات المرجعية بالعربي",
+      lede: "أول كورس عربي كامل في الـ LLMs: شرح فصل بفصل وصفحة بصفحة من كتابين مرجعيين (Build a Large Language Model من الداخل، وLLM Engineer's Handbook)، بالإضافة لشرح كورس Agentic AI المرجعي — وكل جزء معاه عرض تقديمي كامل تقدر تتفرج عليه أو تنزله.",
+      units: [
+        {
+          n: "1",
+          title: "الفصل الأول: مدخل إلى الـ LLMs",
+          sub: "فهم النماذج اللغوية الكبيرة وتجهيز بيئة العمل — من الكتابين",
+          lessons: [
+            { n: "01", kind: "lesson", tag: "الفصل 1 · الجزء 1", title: "Introduction to LLMs (Part 1)", duration: null, videoId: null, status: "soon", deck: "decks/llms-ch1-a.pptx", slides: "slides/llms-ch1-a", slideCount: 41, summary: "الجزء الأول من الفصل الأول: مدخل للنماذج اللغوية الكبيرة واستخداماتها ومراحل بنائها — شرح عربي كامل بأسلوب حواري، والعرض بالإنجليزية زي الفيديو.", topics: ["What is an LLM","Use cases","Building stages"] },
+            { n: "02", kind: "lesson", tag: "الفصل 1 · الجزء 2", title: "Introduction to LLMs (Part 2)", duration: null, videoId: null, status: "soon", deck: "decks/llms-ch1-b.pptx", slides: "slides/llms-ch1-b", slideCount: 20, summary: "تكملة الفصل الأول: باقي مفاهيم المدخل خطوة بخطوة.", topics: ["LLM basics","Pretraining","Fine-tuning"] },
+            { n: "03", kind: "lesson", tag: "الفصل 1 · الجزء 3", title: "Introduction to LLMs (Handbook part)", duration: null, videoId: null, status: "soon", deck: "decks/llms-ch1-c.pptx", slides: "slides/llms-ch1-c", slideCount: 33, summary: "الفصل الأول من كتاب LLM Engineer's Handbook: مقدمة المشروع والمفاهيم الأساسية.", topics: ["LLM Twin project","Foundations","Setup"] }
+          ]
+        },
+        {
+          n: "2",
+          title: "الفصل الثاني: البيانات والنصوص",
+          sub: "معالجة النصوص والـ tokenization وتجهيز البيئة والأدوات",
+          lessons: [
+            { n: "01", kind: "lesson", tag: "الفصل 2 · الجزء 1", title: "Working with Text Data (Part 1)", duration: null, videoId: null, status: "soon", deck: "decks/llms-ch2-a.pptx", slides: "slides/llms-ch2-a", slideCount: 41, summary: "Embeddings وتقطيع النص والـ token IDs والرموز الخاصة وBPE بـ tiktoken — بالكود.", topics: ["Embeddings","Tokenizing","BPE / tiktoken"] },
+            { n: "02", kind: "lesson", tag: "الفصل 2 · الجزء 2", title: "Working with Text Data (Part 2)", duration: null, videoId: null, status: "soon", deck: "decks/llms-ch2-b.pptx", slides: "slides/llms-ch2-b", slideCount: 37, summary: "النافذة المنزلقة وGPTDatasetV1 وcreate_dataloader_v1 والـ positional embeddings — بالكود.", topics: ["Sliding window","DataLoader","Positional embeddings"] },
+            { n: "03", kind: "lesson", tag: "الفصل 2 · الجزء 3", title: "Tooling & Setup (Handbook part)", duration: null, videoId: null, status: "soon", deck: "decks/llms-ch2-c.pptx", slides: "slides/llms-ch2-c", slideCount: 45, summary: "pyenv وPoetry وZenML وComet وOpik وMongoDB وQdrant وAWS — تجهيز بيئة المشروع كاملة.", topics: ["pyenv / Poetry","ZenML","AWS setup"] }
+          ]
+        },
+        {
+          n: "3",
+          title: "الفصل الثالث: الانتباه وهندسة البيانات",
+          sub: "برمجة آليات الـ attention من الصفر + خط أنابيب جمع البيانات",
+          lessons: [
+            { n: "01", kind: "lesson", tag: "الفصل 3 · الجزء 1", title: "Coding Attention Mechanisms (Part 1)", duration: null, videoId: null, status: "soon", deck: "decks/llms-ch3-a.pptx", slides: "slides/llms-ch3-a", slideCount: 39, summary: "مشكلة التسلسلات الطويلة وفكرة الـ attention والـ self-attention المبسط والقابل للتدريب — بالكود.", topics: ["Self-attention","Trainable weights","Scaled dot-product"] },
+            { n: "02", kind: "lesson", tag: "الفصل 3 · الجزء 2", title: "Coding Attention Mechanisms (Part 2)", duration: null, videoId: null, status: "soon", deck: "decks/llms-ch3-b.pptx", slides: "slides/llms-ch3-b", slideCount: 36, summary: "الـ causal attention والـ dropout والـ multi-head attention بالتنفيذ الكفء — بالكود.", topics: ["Causal mask","Dropout","Multi-head attention"] },
+            { n: "03", kind: "lesson", tag: "الفصل 3 · الجزء 3", title: "Data Engineering (Handbook part)", duration: null, videoId: null, status: "soon", deck: "decks/llms-ch3-c.pptx", slides: "slides/llms-ch3-c", slideCount: 43, summary: "خط الـ ETL: الزواحف والـ dispatcher وMongoDB والـ ODM وتشغيل الـ pipeline.", topics: ["ETL pipeline","Crawlers","MongoDB ODM"] }
+          ]
+        },
+        {
+          n: "4",
+          title: "كورس Agentic AI المرجعي",
+          sub: "شرح أول ساعتين من الكورس المرجعي (LangChain v1) بالعربي",
+          lessons: [
+            { n: "01", kind: "lesson", tag: "الكورس المرجعي · الساعة 1", title: "Agentic AI Course — Hour 1", duration: null, videoId: null, status: "soon", deck: "decks/krish-1.pptx", slides: "slides/krish-1", slideCount: 108, summary: "أول ساعة: تجهيز البيئة وأول agent وتكامل النماذج والـ streaming والـ batch وأول tool.", topics: ["LangChain v1 setup","First agent","Streaming & batch"] },
+            { n: "02", kind: "lesson", tag: "الكورس المرجعي · الساعة 2", title: "Agentic AI Course — Hour 2", duration: null, videoId: null, status: "soon", deck: "decks/krish-2.pptx", slides: "slides/krish-2", slideCount: 54, summary: "تاني ساعة: ربط الـ tools وأنواع الـ messages والـ structured output بثلاث طرق والـ middleware.", topics: ["Tool binding","Message types","Structured output","Middleware"] }
+          ]
+        }
+      ]
     }
   ],
   offers: [
