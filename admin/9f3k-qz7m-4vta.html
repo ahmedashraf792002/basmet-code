@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>نسخة الأدمن — الدرس ٤-٤</title>
+<style>
+:root{--ink:#1c1917;--card:#26211e;--card2:#2e2824;--cream:#faf6ee;--muted:#bdb4a5;
+--teal:#0d9488;--orange:#ea580c;--green:#059669;--mint:#5eead4}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;background:var(--ink);color:var(--cream);
+font-family:'IBM Plex Sans Arabic','Noto Kufi Arabic',system-ui,sans-serif;overflow:hidden}
+#stage{position:relative;width:100vw;height:100vh;display:flex;align-items:center;justify-content:center}
+.slide{position:absolute;inset:0;padding:4.5vh 5vw 9vh 30vw;display:none;flex-direction:column}
+.slide.on{display:flex}
+.bar{position:absolute;top:0;left:0;right:0;height:0.9vh;background:var(--teal)}
+.bar.orange{background:var(--orange)}
+h1{font-family:'Noto Kufi Arabic',sans-serif;font-weight:800;line-height:1.25}
+.head{display:flex;align-items:center;justify-content:space-between;gap:2vw;margin-bottom:2.5vh}
+.head h2{font-family:'Noto Kufi Arabic',sans-serif;font-size:3.1vh;font-weight:800}
+.tag{border:1.5px solid var(--teal);border-radius:999px;padding:.5vh 1.6vw;font-size:1.75vh;
+font-weight:700;color:var(--teal);white-space:nowrap}
+.tag.orange{border-color:var(--orange);color:var(--orange)}
+.tag.green{border-color:var(--green);color:var(--green)}
+.lead{font-size:2.35vh;line-height:1.6;color:var(--cream);margin-bottom:2.4vh}
+.lead.muted{color:var(--muted)}
+.cards{display:flex;gap:1.4vw;flex:1;align-items:stretch}
+.card{flex:1;background:var(--card);border:1.5px solid var(--teal);border-radius:1.4vh;
+padding:2vh 1.2vw;display:flex;flex-direction:column;justify-content:center;gap:1.2vh}
+.card.orange{border-color:var(--orange)}.card.green{border-color:var(--green)}
+.card h3{font-family:'Noto Kufi Arabic',sans-serif;font-size:2.1vh;color:var(--teal)}
+.card.orange h3{color:var(--orange)}.card.green h3{color:var(--green)}
+.card p{font-size:1.95vh;line-height:1.55}
+.rows{display:flex;flex-direction:column;gap:1.2vh;flex:1}
+.row{background:var(--card);border-radius:1.2vh;padding:1.5vh 1.4vw;display:flex;align-items:center;
+justify-content:space-between;gap:2vw}
+.row b{font-family:'Noto Kufi Arabic',sans-serif;color:var(--orange);font-size:2vh;white-space:nowrap}
+.row span{font-size:1.95vh;line-height:1.5;text-align:right;flex:1}
+ul{list-style:none;display:flex;flex-direction:column;gap:1.4vh}
+li{font-size:2vh;line-height:1.55;padding-right:1.6vw;position:relative}
+li:before{content:'•';color:var(--orange);position:absolute;right:0;font-weight:800}
+.note{font-size:2vh;line-height:1.5;color:var(--muted);margin-top:2vh}
+.note.mint{color:var(--mint);font-family:'Noto Kufi Arabic',sans-serif;font-weight:700}
+.ans{background:var(--card2);border:1.5px solid var(--green);border-radius:1.2vh;padding:2vh 1.6vw;flex:1}
+.ans h3{font-family:'Noto Kufi Arabic',sans-serif;color:var(--green);font-size:2vh;margin-bottom:1.4vh}
+.brand{font-family:'Noto Kufi Arabic',sans-serif;color:#6b6258;font-size:1.7vh;margin-top:auto}
+/* video panel */
+.vwrap{position:absolute;left:3vw;bottom:5vh;width:24vw;background:#000;border:1.5px solid #3a332e;
+border-radius:1vh;overflow:hidden;display:none}
+.vwrap.on{display:block}
+.vwrap #ytp{width:100%;aspect-ratio:16/9;background:#000}
+.vwrap iframe{width:100%;height:100%;display:block;border:0}
+.vwrap .lbl{font-size:1.3vh;color:#8d8478;padding:.4vh .6vw;background:#141110}
+/* footer / nav */
+.foot{position:absolute;left:5vw;bottom:2vh;font-size:1.5vh;color:#6b6258}
+.nav{position:absolute;right:5vw;bottom:2.4vh;display:flex;gap:.8vw}
+.nav button{background:var(--card);color:var(--cream);border:1.5px solid #3a332e;border-radius:.8vh;
+padding:.7vh 1.4vw;font-size:1.7vh;cursor:pointer;font-family:inherit}
+.nav button:hover{border-color:var(--teal)}
+#count{position:absolute;right:5vw;top:2vh;font-size:1.5vh;color:#6b6258}
+@media print{.nav,#count{display:none}}
+</style></head>
+<body><div id="stage">
+<section class="slide on" data-start="0.00" data-end="22.43"><div class="bar "></div><div style="margin-top:12vh"><div style="font-family:'Noto Kufi Arabic';color:var(--teal);font-size:2.4vh;font-weight:700">الوحدة الرابعة: الدرس ٤-٤</div><h1 style="font-size:6vh;margin:2.2vh 0 0">عملية التحسين التكراري للمواقع الإلكترونية</h1><div style="width:9vw;height:.7vh;background:var(--orange);margin:3.2vh 0"></div><div style="font-size:2.6vh;color:var(--muted);max-width:60vw;line-height:1.5">ليه تحسين الموقع عملية متكررة، وإزاي الفريق بتقرر تغيّر إيه؟</div><div class="brand">بصمة كود</div></div><div class="foot">1</div></section>
+<section class="slide" data-start="22.43" data-end="82.99"><div class="bar "></div><div class="head"><h2>الفكرة الكبيرة</h2><div class="tag">٤-٤</div></div><div class="lead">النسخة الأولى من أي موقع نادراً ما تكون مثالية. التحسين مش مهمة تتعمل مرة واحدة، هو حلقات بتتكرر.</div><div class="cards"><div class="card teal"><h3>قبل</h3><p>تقييم بالأرقام وآراء المستخدمين (الدرس ٤-٣)</p></div><div class="card orange"><h3>بعد</h3><p>نخطّط تغيير، نختبره، ونكرر التحسين</p></div><div class="card green"><h3>المقياس</h3><p>هدف برقم، وقياس قبل وبعد</p></div></div><div class="note">من صفحة ٨٧ لحد صفحة ٩٢ من كتاب الوزارة، وكل تدريبات الدرس محلولة في آخر الفيديو.</div><div class="foot">2</div></section>
+<section class="slide" data-start="82.99" data-end="116.75"><div class="bar orange"></div><div class="head"><h2>دورة بي دي سي إيه (PDCA)</h2><div class="tag orange">أداة ١</div></div><div class="lead">الأربع خطوات بيتكرروا، وكل دورة بتطوّر الموقع.</div><div class="cards"><div class="card orange"><h3>خطّط</h3><p>حدّد الهدف وحط خطة للتحسين</p></div><div class="card teal"><h3>نفّذ</h3><p>اشتغل وفق الخطة</p></div><div class="card orange"><h3>تحقق</h3><p>قِس النتائج وقارنها بالهدف</p></div><div class="card teal"><h3>تصرّف</h3><p>اعتمد اللي نجح أو غيّر الخطة</p></div></div><ul style="margin-top:2vh"><li>الدورة مستخدمة في مجالات كتير، مش بس المواقع: تحسين الأعمال وإدارة الجودة.</li><li>التكرار بيمنعك تفترض إن النسخة الأولى مثالية، وبتتعلم من النتائج.</li></ul><div class="foot">3</div></section>
+<section class="slide" data-start="116.75" data-end="165.20"><div class="bar orange"></div><div class="head"><h2>مثال على الدورة</h2><div class="tag orange">أداة ١</div></div><div class="lead">الهدف: رفع نسبة إكمال نموذج التسجيل من ٤٠٪ لـ ٥٠٪.</div><div class="rows"><div class="row"><span>حدّد الهدف ونسبة البداية، واختار التغيير المناسب.</span><b>خطّط</b></div><div class="row"><span>غيّر تصميم الصفحة الرئيسية.</span><b>نفّذ</b></div><div class="row"><span>قِس نسبة إكمال التسجيل بعد التغيير وقارنها بخط الأساس والهدف.</span><b>تحقق</b></div><div class="row"><span>لو الهدف اتحقق اعتمد التغيير أو وسّعه، ولو ما اتحققش راجع السبب والخطة.</span><b>تصرّف</b></div></div><div class="foot">4</div></section>
+<section class="slide" data-start="165.20" data-end="242.53"><div class="bar "></div><div class="head"><h2>التفكير التصميمي</h2><div class="tag">أداة ٢</div></div><div class="lead">طريقة مرنة لفهم المشكلة من منظور المستخدم وتجربة حلول وتحسينها.</div><div class="cards"><div class="card teal"><h3>١ التعاطف</h3><p>تعرّف على تجربة المستخدم واحتياجاته بالملاحظة والأسئلة.</p></div><div class="card teal"><h3>٢ التعريف</h3><p>وضّح المشكلة المطلوب حلها بناءً على اللي جمعته.</p></div><div class="card teal"><h3>٣ توليد الأفكار</h3><p>ولّد أفكار كتير من غير حكم بدري.</p></div><div class="card teal"><h3>٤ النموذج الأولي</h3><p>اعمل نموذج بسرعة بناءً على الأفكار.</p></div><div class="card teal"><h3>٥ الاختبار</h3><p>سيب المستخدمين يجربوا، وجمع ملاحظاتهم.</p></div></div><div class="note">الخطوات دي مش مسار خطي صارم: ممكن ترجع من الاختبار للتعاطف أو التعريف، فالتحسين رايح جاي.</div><div class="foot">5</div></section>
+<section class="slide" data-start="242.53" data-end="293.79"><div class="bar "></div><div class="head"><h2>اختبار إيه بي (A/B)</h2><div class="tag green">أداة ٣</div></div><div class="lead">تجربة بتقارن نسختين وفق مقياس محدد مسبقاً، والمستخدمين بيتوزعوا بينهم عشوائياً أو بتصميم مناسب.</div><div class="cards"><div class="card orange"><h3>النسخة أ</h3><p>زر شراء أحمر</p></div><div class="card teal"><h3>النسخة ب</h3><p>زر شراء أزرق</p></div></div><ul style="margin-top:2vh"><li>لو الهدف عزل أثر تغيير واحد، خلّي الفرق بين النسختين واضح ومحدد.</li><li>لو غيّرت حزمة تغييرات، الاختبار بيقيس أثر الحزمة ومش بيكشف أثر كل عنصر لوحده.</li><li>حدّد المقياس وخطة التحليل قبل الاختبار، واجمع عينة كافية قبل ما تحكم.</li></ul><div class="note">أنهي واحد بياخد نقرات أكتر؟ البيانات هي اللي بتحسم.</div><div class="foot">6</div></section>
+<section class="slide" data-start="293.79" data-end="320.64"><div class="bar "></div><div class="head"><h2>الخلاصة</h2><div class="tag">٤-٤</div></div><div class="cards"><div class="card orange"><h3>بي دي سي إيه</h3><p>تحسين مستمر في أربع خطوات متكررة: خطّط، نفّذ، تحقق، تصرّف.</p></div><div class="card teal"><h3>التفكير التصميمي</h3><p>من منظور المستخدم: تعاطف، تعريف، أفكار، نموذج أولي، اختبار.</p></div><div class="card green"><h3>اختبار إيه بي</h3><p>حسم تغيير واحد بالبيانات: نسختين، مقياس، عينة كافية.</p></div></div><div class="note">الأدوات دي مش بتضمن إن كل تغيير ينجح، لكنها بتخلي القرار مبني على أدلة وتعلّم متكرر. كل تغيير صغير ومقاس.</div><div class="foot">7</div></section>
+<section class="slide" data-start="506.50" data-end="535.38"><div class="bar orange"></div><div class="head"><h2>سؤال على نمط الامتحان</h2><div class="tag orange">٦ درجات</div></div><div class="lead">اشرح ليه فريق موقع إلكتروني بيحسّن شغله عبر دورات بي دي سي إيه متكررة بدل محاولة بناء موقع مثالي دفعة واحدة.</div><div class="ans"><h3>الإجابة</h3><ul><li>الدورة بتخليك تقيس النتيجة وتقرر بسرعة بناءً على أرقام.</li><li>بتكشف مشكلات مكنتش متوقعة.</li><li>بتخلي كل تغيير صغير ومقاس، بدل رهان كبير مرة واحدة.</li></ul></div><div class="foot">8</div></section>
+<section class="slide" data-start="535.38" data-end="626.59"><div class="bar "></div><div class="head"><h2>نشاط: نادي المدرسة</h2><div class="tag">جولة تحسين واحدة</div></div><div class="lead">صفحة النادي السنوي، وعدد قليل من الطلاب بيسجلوا من خلالها. عندك جولة واحدة بدورة بي دي سي إيه.</div><ul style="margin-top:1vh"><li>خط الأساس: رقم تقيسه قبل الدورة، زي عدد الزملاء اللي بيلاقوا رابط التسجيل خلال خمس ثواني من عشرة.</li><li>خطّط لتغيير واحد: أكبر عائق لفئة محددة، زي طالب بيفتح الصفحة على موبايل صغير، والهدف برقم.</li><li>نفّذ وقِس: غيّر التغيير ده، وقيس نفس الرقم بعد التغيير.</li><li>تصرّف: اعتمد التغيير أو عدّل الخطة، وحدد الخطوة الجاية.</li><li>اختار فرق واضح بين نسختين إيه وبي، وحدد المقياس وتصميم التوزيع.</li></ul><div class="note">إعادة تصميم كل حاجة دفعة واحدة مش دليل على تحسين.</div><div class="foot">9</div></section>
+<section class="slide" data-start="673.73" data-end="701.72"><div class="bar "></div><div style="margin-top:18vh"><div style="font-family:'Noto Kufi Arabic';color:var(--teal);font-size:2.4vh;font-weight:700">الحلقة الجاية</div><h1 style="font-size:5vh;margin:2vh 0">الوحدة الخامسة، الدرس ٥-١: طرق جمع البيانات</h1><div style="width:9vw;height:.7vh;background:var(--orange);margin:3vh 0"></div><div style="font-size:2.4vh;color:var(--muted)">اشترك في بصمة كود وفعّل الجرس.</div></div><div class="foot">10</div></section>
+<div id="count"></div>
+<div class="vwrap" id="vwrap"><div class="lbl">مقطع السلايد</div><div id="ytp"></div></div>
+<video id="v" src="lesson.mp4" preload="auto" playsinline controls></video></div>
+<div class="nav"><button id="prev">السابق</button><button id="next">التالي</button></div>
+</div>
+<script src="https://www.youtube.com/iframe_api"></script>
+<script>
+const VID='tNgxrHAlvRU';
+const slides=[...document.querySelectorAll('.slide')];
+let i=0, player=null, ready=false;
+const wrap=()=>document.querySelector('#vwrap');
+function playFor(){
+  if(!ready) return;
+  const st=+slides[i].dataset.start, en=+slides[i].dataset.end;
+  if(st<0){ wrap().classList.remove('on'); player.pauseVideo(); return; }
+  wrap().classList.add('on');
+  player.loadVideoById({videoId:VID, startSeconds:st});
+}
+function show(n){
+  i=Math.max(0,Math.min(slides.length-1,n));
+  slides.forEach((s,k)=>s.classList.toggle('on',k===i));
+  document.querySelector('#count').textContent=(i+1)+' / '+slides.length;
+  playFor();
+}
+function onYouTubeIframeAPIReady(){
+  player=new YT.Player('ytp',{videoId:VID,playerVars:{controls:1,rel:0,modestbranding:1,playsinline:1},
+    events:{onReady:()=>{ready=true;playFor();}}});
+}
+setInterval(()=>{
+  if(!ready) return;
+  const en=+slides[i].dataset.end;
+  if(en>0 && player.getCurrentTime && player.getCurrentTime()>=en) player.pauseVideo();
+},400);
+document.addEventListener('keydown',e=>{
+  if(['ArrowLeft','ArrowRight',' ','PageDown','PageUp'].includes(e.key)){
+    e.preventDefault();
+    if(e.key==='ArrowLeft'||e.key==='PageDown'||e.key===' ') show(i+1); else show(i-1);
+  }
+});
+document.querySelector('#next').onclick=()=>show(i+1);
+document.querySelector('#prev').onclick=()=>show(i-1);
+const h=parseInt((location.hash||'').replace('#',''),10);
+show(isNaN(h)?0:h-1);
+</script></body></html>
