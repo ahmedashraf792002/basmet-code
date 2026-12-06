@@ -278,7 +278,7 @@ const SITE = {
               title: "عملية التحسين التكراري للمواقع الإلكترونية",
               duration: "11:42",
               videoId: "tNgxrHAlvRU", status: "live",
-              deck: null,
+              deck: "decks/sec2-4-4.pptx", slides: "slides/sec2-4-4", slideCount: 10,
               summary: "الدرس الرابع من الوحدة الرابعة: عملية التحسين التكراري للمواقع الإلكترونية.",
               topics: ["التحسين التكراري"]
             }
@@ -294,7 +294,7 @@ const SITE = {
               title: "طرق جمع البيانات",
               duration: "12:20",
               videoId: "V5YTtN6_jEw", status: "live",
-              deck: null,
+              deck: "decks/sec2-5-1.pptx", slides: "slides/sec2-5-1", slideCount: 11,
               summary: "الدرس الأول من الوحدة الخامسة: طرق جمع البيانات.",
               topics: ["جمع البيانات"]
             },
@@ -303,7 +303,7 @@ const SITE = {
               title: "تنظيف البيانات وتحويلها",
               duration: "14:44",
               videoId: "dr5EEQ-OGp8", status: "live",
-              deck: null,
+              deck: "decks/sec2-5-2.pptx", slides: "slides/sec2-5-2", slideCount: 13,
               summary: "الدرس التاني من الوحدة الخامسة: تنظيف البيانات وتحويلها.",
               topics: ["تنظيف البيانات","تحويل البيانات"]
             }
