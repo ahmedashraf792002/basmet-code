@@ -276,11 +276,11 @@ const SITE = {
             {
               n: "03", kind: "lesson", tag: "الوحدة 3 · الدرس 3-3",
               title: "أساسيات تقنية الواجهة الأمامية",
-              duration: "8:32",
+              duration: "6:24",
               videoId: null, status: "soon",
-              deck: null,
-              summary: "الدرس التالت من الوحدة الثالثة: أساسيات تقنية الواجهة الأمامية.",
-              topics: ["الواجهة الأمامية"]
+              deck: "decks/sec2-3-3.pptx", slides: "slides/sec2-3-3", slideCount: 17,
+              summary: "أدوار HTML وCSS وJavaScript، وHTML الدلالية وفوائدها، والتصميم المتجاوب ونهج الأولوية للجوال، وأطر العمل React وVue وNext.js — مع حل كل أسئلة الدرس: المثال المحلول وتدرب وتمارين وفكر كمهندس.",
+              topics: ["HTML وCSS وJavaScript","HTML الدلالية","التصميم المتجاوب","أطر العمل","حل أسئلة الدرس"]
             }
           ],
           exam: {
