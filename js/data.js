@@ -267,11 +267,11 @@ const SITE = {
             {
               n: "02", kind: "lesson", tag: "الوحدة 3 · الدرس 3-2",
               title: "طرق اتصال تطبيقات الويب",
-              duration: "15:47",
+              duration: "6:37",
               videoId: null, status: "soon",
-              deck: null,
-              summary: "الدرس التاني من الوحدة الثالثة: طرق اتصال تطبيقات الويب.",
-              topics: ["طرق الاتصال"]
+              deck: "decks/sec2-3-2.pptx", slides: "slides/sec2-3-2", slideCount: 19,
+              summary: "نموذج العميل والخادم، وHTTP وHTTPS، وطرق الطلب GET وPOST، ورموز الحالة 200 و404 و500، وAPI وJSON — مع حل كل أسئلة الدرس: المثال المحلول وتدرب وتمارين وفكر كمهندس وقراءة بيانات JSON.",
+              topics: ["العميل والخادم","HTTP وHTTPS","GET وPOST","رموز الحالة","API وJSON","حل أسئلة الدرس"]
             },
             {
               n: "03", kind: "lesson", tag: "الوحدة 3 · الدرس 3-3",
